@@ -31,6 +31,19 @@ A sample targets file:
 Text output is one line per target: `host:port ok 12.4ms`, or
 `host:port fail dial tcp ...` when the dial never connected.
 
+## Output schema
+
+    {
+      "generated": "2024-05-02T10:00:00Z",
+      "workers": 16,
+      "targets": [
+        {"target": "example.org:443", "ok": true, "best_ms": 12.4, "attempts": 3}
+      ]
+    }
+
+`error` appears only on failed targets, so the report can be validated
+against a JSON schema before it is parsed further.
+
 ## Caveats
 
 - Latency is wall clock around `net.Dialer.DialContext`, so hostname targets
@@ -42,6 +55,3 @@ Text output is one line per target: `host:port ok 12.4ms`, or
 ## Tests
 
     go test ./...
-
-JSON output carries `generated`, `workers`, and a `targets` array whose
-entries hold `target`, `ok`, `best_ms`, `attempts`, and `error`.
